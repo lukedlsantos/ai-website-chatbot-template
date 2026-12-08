@@ -1,0 +1,23 @@
+{
+  "name": "ai-website-chatbot-template",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "An AI chatbot for a small-business website: a Cloudflare Worker with Gemini, plus one script tag.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node --test --test-concurrency=1 test/core.test.mjs test/providers.test.mjs test/template.test.mjs",
+    "test:widget": "node --test test/widget.test.mjs",
+    "fake-gemini": "node test/serve-fake.mjs"
+  },
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "@google/genai": "^3.3.0"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^24.0.0",
+    "wrangler": "^4.0.0"
+  }
+}

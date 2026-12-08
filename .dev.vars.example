@@ -1,0 +1,6 @@
+# Copy this file to .dev.vars for local testing (npm run dev). .dev.vars is never committed.
+GEMINI_API_KEY=paste-your-gemini-key-here
+# Optional:
+# LEAD_WEBHOOK_URL=https://hooks.example.com/your-webhook
+# Lets a local test page on another port use the chat:
+# ALLOWED_ORIGINS=http://localhost:5500

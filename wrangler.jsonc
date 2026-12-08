@@ -1,0 +1,40 @@
+// Cloudflare Worker settings. Deploy with: npx wrangler deploy
+{
+  // The Worker's name. Your chatbot will live at https://<name>.<your-subdomain>.workers.dev
+  "name": "website-chatbot",
+  "main": "src/index.js",
+  "compatibility_date": "2026-09-01",
+  "workers_dev": true,
+
+  // public/ holds widget.js and a demo page. /api/* and /widget.js run through the Worker first.
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/widget.js"]
+  },
+
+  "vars": {
+    // The websites allowed to use this chatbot. Use your real address(es), comma-separated, no trailing slash.
+    // The Worker's own demo page always works.
+    "ALLOWED_ORIGINS": "https://YOUR_DOMAIN,https://www.YOUR_DOMAIN",
+
+    // Optional: email each inquiry through Cloudflare Email Routing (also uncomment "send_email" below).
+    // LEAD_EMAIL_FROM must be an address on a domain that uses Email Routing, e.g. chatbot@YOUR_DOMAIN.
+    // LEAD_EMAIL_TO must be a verified destination address there, e.g. YOUR_EMAIL. Empty means off.
+    "LEAD_EMAIL_FROM": "",
+    "LEAD_EMAIL_TO": "",
+
+    // Optional: the Gemini model(s) to use, comma-separated, tried in order. Empty uses the defaults
+    // in src/provider-gemini.js.
+    "CHAT_MODEL": ""
+  },
+
+  // Optional, with the two LEAD_EMAIL_* variables above.
+  // "send_email": [{ "name": "LEAD_EMAIL" }],
+
+  // At most 10 chat messages a minute per visitor IP. namespace_id is any number unique in your account.
+  "ratelimits": [{ "name": "CHAT_LIMITER", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } }],
+
+  // Keeps logs (answers per model, token use, delivery failures) in the Cloudflare dashboard.
+  "observability": { "enabled": true }
+}

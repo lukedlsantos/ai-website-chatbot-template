@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Chatbot demo</title>
+  <style>
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #f6f7f9; color: #1b1f24; }
+    main { max-width: 640px; margin: 0 auto; padding: 64px 20px; line-height: 1.6; }
+    code { background: #e9ecf1; padding: 2px 6px; border-radius: 6px; font-size: .92em; word-break: break-all; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Your chatbot is running</h1>
+    <p>This is a test page. Click the chat button in the bottom-right corner and ask it something.</p>
+    <p>To add it to your website, paste this line just before <code>&lt;/body&gt;</code> on every page:</p>
+    <p><code id="tag">&lt;script src="/widget.js" defer&gt;&lt;/script&gt;</code></p>
+    <p>Then add your website's address to <code>ALLOWED_ORIGINS</code> in <code>wrangler.jsonc</code> and deploy again.</p>
+  </main>
+  <script>
+    document.getElementById('tag').textContent = '<script src="' + location.origin + '/widget.js" defer></' + 'script>';
+  </script>
+  <script src="/widget.js" defer></script>
+</body>
+</html>
