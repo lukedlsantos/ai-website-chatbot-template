@@ -2,6 +2,8 @@
 
 A free AI chat assistant for a small-business website. Visitors click a chat button and ask questions. The bot answers from the facts you give it: your services, prices, hours and area. When someone wants a quote or a call back, it can collect their name, email and what they need, and send that to you.
 
+Free, from [snoozey](https://snoozeyai.com). Want it set up for you? [Book a call](https://snoozeyai.com).
+
 - **Runs on Cloudflare Workers**, on Cloudflare's free plan for most small sites.
 - **Uses Google Gemini** for the answers. A free Gemini API key works to start.
 - **One `<script>` tag** adds it to any website: WordPress, Wix, Squarespace, Shopify, Webflow or plain HTML.
